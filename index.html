@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syed Saqib Fluid Mechanics Lab — Virtual Laboratory</title>
+<meta name="description" content="Twelve interactive 3D fluid mechanics experiments with guided and independent modes, live observation tables, graphs and a student progress dashboard.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<div id="splash" role="dialog" aria-label="Welcome">
+ <canvas id="spCanvas"></canvas>
+ <div class="sp-center">
+  <div class="sp-mark"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><use href="#logo"/></svg></div>
+  <h1><span>SYED SAQIB</span>FLUID MECHANICS LAB</h1>
+  <p>Virtual laboratory &middot; twelve interactive experiments</p>
+  <div class="sp-bar"><i id="spFill"></i></div>
+ </div>
+ <div class="sp-corner">
+  <b>Prepared by Abdullah Salamat</b>
+  <span>Registration No.: 2025-ME-103</span>
+  <span>Instagram: <a href="https://www.instagram.com/abdullah._cheema._" target="_blank" rel="noopener">@abdullah._cheema._</a></span>
+  <span>Contact: 0370 7411 829</span>
+ </div>
+ <button id="spSkip" type="button">Skip &rsaquo;</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+ <symbol id="logo" viewBox="0 0 64 64"><path d="M32 5C32 5 12 27 12 40a20 20 0 0 0 40 0C52 27 32 5 32 5z" fill="url(#lg)"/><path d="M17 40c5-4 9-4 15 0s10 4 15 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M19 48c4-3 8-3 13 0s9 3 13 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="nav" id="top">
+ <a class="brand" href="#top"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span>Syed Saqib <b>Fluid Mechanics Lab</b></span></a>
+ <nav aria-label="Main">
+  <a href="#dashboard">Dashboard</a><a href="#experiments">Experiments</a><a href="#howto">How to use</a>
+  <a class="cta" href="#experiments">Explore Laboratory</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <canvas id="heroCanvas" aria-hidden="true"></canvas>
+ <div class="wrap hero-in">
+  <p class="eyebrow">Virtual Fluid Mechanics Laboratory</p>
+  <h1>Syed Saqib<br><span>Fluid Mechanics Lab</span></h1>
+  <p class="lead">Operate the apparatus in 3D, read the instruments yourself, record your own readings and watch the observation table, results and graphs build from your data. Twelve experiments cover flow measurement, orifices, jets, floating bodies, flow regimes, pipe losses and vortices.</p>
+  <div class="hero-btns"><a class="btn pri" href="#experiments">Explore Laboratory</a><a class="btn" id="heroContinue" href="#dashboard">View my progress</a></div>
+  <ul class="hero-facts"><li><b>12</b> experiments</li><li><b>3D</b> apparatus</li><li><b>2</b> operating modes</li><li><b>Live</b> tables and graphs</li></ul>
+ </div>
+</section>
+
+<section class="wrap" id="dashboard">
+ <div class="sec-h"><h2>Laboratory dashboard</h2><p>These numbers come from the readings you record in the experiments. They are stored in this browser only.</p></div>
+ <div class="dash">
+  <div class="card ring-card">
+   <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rb"/><circle cx="60" cy="60" r="50" class="rf" id="ringFill" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+   <div class="ring-t"><b id="ringPct">0%</b><span>overall progress</span></div>
+   <svg class="wave" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q25 0 50 15 T100 15 T150 15 T200 15 T250 15 T300 15 T350 15 T400 15 V30 H0z"/></svg>
+  </div>
+  <div class="stats">
+   <div class="card stat"><span>Experiments available</span><b id="stTotal">12</b></div>
+   <div class="card stat"><span>Completed</span><b id="stDone">0</b></div>
+   <div class="card stat"><span>In progress</span><b id="stProg">0</b></div>
+   <div class="card stat"><span>Trials recorded</span><b id="stTrials">0</b></div>
+  </div>
+  <div class="card act"><h3>Latest activity</h3><ul id="actList"></ul></div>
+  <div class="card bars"><h3>Progress by experiment</h3><div id="barList"></div></div>
+  <div class="card quick">
+   <h3>Quick access</h3>
+   <div class="chips" id="chipGrid"></div>
+   <div class="sel"><label for="selExp">Select an experiment</label><div><select id="selExp"></select><button class="btn pri sm" id="selGo" type="button">Open</button></div></div>
+   <div class="stu"><label>Student<input id="stuName" placeholder="Name" autocomplete="name"></label><label>Reg. no.<input id="stuReg" placeholder="Registration number"></label></div>
+   <div class="row-btn"><button class="btn sm" id="btnExport" type="button">Export progress</button><button class="btn sm danger" id="btnReset" type="button">Reset all progress</button></div>
+   <p class="legend"><i class="dot not"></i>Not started <i class="dot prog"></i>In progress <i class="dot done"></i>Completed</p>
+  </div>
+ </div>
+ <p class="small-note">An experiment counts as <b>in progress</b> once you open it and as <b>completed</b> when you have recorded its target number of readings on the bench (shown on each card). Editing the original report table does not count as a recorded reading.</p>
+</section>
+
+<section class="wrap" id="experiments">
+ <div class="sec-h"><h2>The twelve experiments</h2><p>Each experiment has its own apparatus, instruments, observation table, calculations and graphs.</p></div>
+ <div class="grid" id="expGrid"></div>
+</section>
+
+<section class="wrap" id="howto">
+ <div class="sec-h"><h2>How to use the laboratory</h2><p>First time here? Follow these steps in any experiment.</p></div>
+ <ol class="steps">
+  <li><b>Choose an experiment</b><span>Open a card above. The 3D apparatus is on the left and the instrument panel is on the right.</span></li>
+  <li><b>Pick a mode</b><span><em>Guided mode</em> shows one step at a time with hints and a &ldquo;Show me where&rdquo; button. <em>Independent lab mode</em> hides the guide so you work on your own.</span></li>
+  <li><b>Operate the apparatus</b><span>Start the pump, set the valve, head or weights, and use the stopwatch and gauges in the instrument panel. The 3D model responds to every control.</span></li>
+  <li><b>Record your readings</b><span>Press the record button. Your reading goes into the observation table, the calculations run, and the results and graphs update.</span></li>
+  <li><b>Read the results</b><span>Compare your values with the original report data, check the sample calculations and answer the viva questions.</span></li>
+  <li><b>Print your report</b><span>Use <em>Print report</em> in the top bar to print or save the experiment as a PDF.</span></li>
+ </ol>
+ <div class="notes">
+  <div class="card"><h3>Three kinds of data</h3><p><b>Original data</b> is copied from the laboratory report and is locked. <b>Student data</b> is what you type into the editable table. <b>Simulated data</b> is what you record from the virtual bench. They are always kept apart and labelled.</p></div>
+  <div class="card"><h3>About the simulations</h3><p>The bench models are simplified, physics-based teaching models built on the standard equations of each experiment. They are not validated CFD or a substitute for the real apparatus. Values the report does not give are marked <em>Assumed</em>.</p></div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap foot-in">
+  <div class="foot-l"><b>Syed Saqib Fluid Mechanics Lab</b><span>An educational virtual laboratory. It is not an official publication of any university.</span></div>
+  <div class="dev"><span class="dev-h">Developed and prepared by</span><b>Abdullah Salamat</b><span>Registration No.: 2025-ME-103</span><span>Instagram: <a href="https://www.instagram.com/abdullah._cheema._" target="_blank" rel="noopener">@abdullah._cheema._</a></span><span>Contact: 0370 7411 829</span></div>
+ </div>
+</footer>
+
+<script src="assets/js/experiments.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/previews.js"></script>
+<script src="assets/js/site.js"></script>
+</body></html>
